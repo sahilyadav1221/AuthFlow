@@ -110,6 +110,62 @@ This structure ensures **maintainability, scalability, and testability**.
 
 ---
 
+## ▶️ Quick Start (MySQL + Node + React)
+
+### 1) Create database + tables
+
+- Create a MySQL database named `authflow`
+- Run the schema: [sql/schema.sql](sql/schema.sql)
+
+### 2) Backend env
+
+- Copy `.env.example` → `.env` and set DB creds + `JWT_SECRET`
+
+### 3) Install + run
+
+```powershell
+npm install
+node src/index.js
+```
+
+In another terminal:
+
+```powershell
+cd client
+npm install
+npm start
+```
+
+### 4) URLs
+
+- API base: `http://localhost:4000/api/v1`
+- Swagger: `http://localhost:4000/api-docs`
+- Client: `http://localhost:3000`
+
+---
+
+## 🔐 Auth Notes
+
+- Login sets an HttpOnly cookie `accessToken` (more secure than localStorage).
+- Backend accepts JWT via `Authorization: Bearer <token>` OR the cookie.
+- Registration always creates a `USER` by default (don’t allow self-admin).
+
+---
+
+## ✅ Tasks Rules
+
+- `USER` can only CRUD their own tasks
+- `ADMIN` can view all tasks
+- `DELETE /tasks/:id` is `ADMIN`-only
+
+---
+
+## 🧪 Evaluation Guide
+
+Follow the reviewer checklist here: [docs/EVALUATION_GUIDE.md](docs/EVALUATION_GUIDE.md)
+
+---
+
 ## 🔐 Role-Based Access Control (RBAC)
 
 AuthFlow restricts access to APIs based on user roles.
